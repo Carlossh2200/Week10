@@ -520,6 +520,7 @@ CMakeFiles/gateway.dir/src/session.cpp.o: \
  /usr/include/boost/date_time/c_time.hpp \
  /usr/include/boost/date_time/compiler_config.hpp \
  /usr/include/boost/date_time/locale_config.hpp \
+ /usr/include/boost/config/auto_link.hpp \
  /usr/include/x86_64-linux-gnu/sys/time.h \
  /usr/include/boost/shared_ptr.hpp \
  /usr/include/boost/smart_ptr/shared_ptr.hpp \
@@ -1111,4 +1112,14 @@ CMakeFiles/gateway.dir/src/session.cpp.o: \
  /usr/include/boost/asio/windows/stream_handle.hpp \
  /usr/include/boost/asio/write_at.hpp \
  /usr/include/boost/asio/impl/write_at.hpp \
- /workspace/Week10/main/include/logger.hpp
+ /workspace/Week10/main/include/database.hpp /usr/include/sqlite3.h \
+ /workspace/Week10/main/include/logger.hpp \
+ /workspace/Week10/main/include/iso8583_parser.hpp \
+ /usr/include/c++/12/iomanip /usr/include/c++/12/locale \
+ /usr/include/c++/12/bits/locale_facets_nonio.h \
+ /usr/include/x86_64-linux-gnu/c++/12/bits/time_members.h \
+ /usr/include/x86_64-linux-gnu/c++/12/bits/messages_members.h \
+ /usr/include/libintl.h /usr/include/c++/12/bits/codecvt.h \
+ /usr/include/c++/12/bits/locale_facets_nonio.tcc \
+ /usr/include/c++/12/bits/locale_conv.h \
+ /usr/include/c++/12/bits/quoted_string.h /usr/include/c++/12/optional

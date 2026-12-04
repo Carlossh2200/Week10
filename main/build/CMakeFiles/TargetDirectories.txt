@@ -28,7 +28,8 @@
 /workspace/Week10/main/build/CMakeFiles/ContinuousCoverage.dir
 /workspace/Week10/main/build/CMakeFiles/ContinuousMemCheck.dir
 /workspace/Week10/main/build/CMakeFiles/ContinuousSubmit.dir
-/workspace/Week10/main/build/CMakeFiles/parser_tests.dir
+/workspace/Week10/main/build/CMakeFiles/test_parser.dir
+/workspace/Week10/main/build/CMakeFiles/database.dir
 /workspace/Week10/main/build/CMakeFiles/test.dir
 /workspace/Week10/main/build/CMakeFiles/edit_cache.dir
 /workspace/Week10/main/build/CMakeFiles/rebuild_cache.dir

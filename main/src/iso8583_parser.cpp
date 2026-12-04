@@ -1,69 +1,42 @@
 #include "iso8583_parser.hpp"
 
-#include <cctype>
+#include <algorithm>
 #include <utility>
 
 namespace payment_gateway {
-
 namespace {
 
-int hex_nibble(char ch) {
-    if (ch >= '0' && ch <= '9') {
-        return ch - '0';
-    }
-    if (ch >= 'a' && ch <= 'f') {
-        return 10 + (ch - 'a');
-    }
-    if (ch >= 'A' && ch <= 'F') {
-        return 10 + (ch - 'A');
-    }
-    throw ParseError("invalid hexadecimal character in ISO 8583 bitmap");
+unsigned hex_value(char character) {
+    if (character >= '0' && character <= '9') return static_cast<unsigned>(character - '0');
+    if (character >= 'A' && character <= 'F') return static_cast<unsigned>(character - 'A') + 10U;
+    if (character >= 'a' && character <= 'f') return static_cast<unsigned>(character - 'a') + 10U;
+    throw ParseError("invalid bitmap hexadecimal character");
 }
 
-std::string parse_var_field(const std::string& wire,
-                            std::size_t& offset,
-                            std::size_t prefix_digits,
-                            std::size_t maximum) {
-    if (offset > wire.size() || prefix_digits > wire.size() - offset) {
-        throw ParseError("truncated variable-length prefix");
+std::string parse_variable(const std::string& wire, std::size_t& offset,
+                           std::size_t prefix_width, std::size_t maximum) {
+    // Do not update the caller cursor unless the entire field was read.
+    std::size_t cursor = offset;
+    const auto prefix = Iso8583Parser::parse_fixed(wire, cursor, prefix_width);
+    std::size_t length = 0;
+    for (char digit : prefix) {
+        if (digit < '0' || digit > '9') throw ParseError("invalid decimal length prefix");
+        length = length * 10U + static_cast<std::size_t>(digit - '0');
     }
-
-    std::size_t declared_length = 0;
-    for (std::size_t i = 0; i < prefix_digits; ++i) {
-        const unsigned char ch = static_cast<unsigned char>(wire[offset + i]);
-        if (!std::isdigit(ch)) {
-            throw ParseError("non-digit character in variable-length prefix");
-        }
-        declared_length = declared_length * 10 + static_cast<std::size_t>(ch - '0');
-    }
-
-    if (declared_length > maximum) {
-        throw ParseError("variable-length field exceeds configured maximum");
-    }
-
-    offset += prefix_digits;
-    return Iso8583Parser::parse_fixed(wire, offset, declared_length);
+    if (length > maximum) throw ParseError("field exceeds maximum length");
+    auto result = Iso8583Parser::parse_fixed(wire, cursor, length);
+    offset = cursor;
+    return result;
 }
 
-void decode_bitmap_block(const std::string& wire,
-                         std::size_t& offset,
-                         std::size_t base_de,
-                         Iso8583Parser::PresenceMap& present,
-                         bool& secondary_flag_out) {
-    secondary_flag_out = false;
-    const std::string hex = Iso8583Parser::parse_fixed(wire, offset, 16);
-
-    for (std::size_t i = 0; i < 16; ++i) {
-        const int nibble = hex_nibble(hex[i]);
-        for (int bit = 0; bit < 4; ++bit) {
-            const bool is_set = ((nibble >> (3 - bit)) & 0x1) != 0;
-            const std::size_t de = base_de + i * 4 + static_cast<std::size_t>(bit);
-            if (de == 1) {
-                secondary_flag_out = is_set;
-                present[1] = false;
-            } else if (de <= 128) {
-                present[de] = is_set;
-            }
+void decode_bitmap(const std::string& wire, std::size_t& cursor,
+                   Iso8583Parser::PresenceMap& present, unsigned start_de) {
+    auto encoded = Iso8583Parser::parse_fixed(wire, cursor, 16);
+    for (std::size_t nibble = 0; nibble < encoded.size(); ++nibble) {
+        const unsigned bits = hex_value(encoded[nibble]);
+        for (unsigned bit = 0; bit < 4; ++bit) {
+            present[start_de + static_cast<unsigned>(nibble) * 4U + bit] =
+                (bits & (8U >> bit)) != 0U;
         }
     }
 }
@@ -75,45 +48,65 @@ Iso8583Parser::Iso8583Parser(FieldTable fields)
 
 Iso8583Parser::FieldTable Iso8583Parser::nibss_fields() {
     FieldTable table{};
-
-    // NIBSS POS v1.16 common Data Elements (ASCII wire representation)
-    table[2] = {FieldFormat::llvar, 19};    // Primary Account Number (PAN)
-    table[3] = {FieldFormat::fixed, 6};     // Processing Code
-    table[4] = {FieldFormat::fixed, 12};    // Transaction Amount
-    table[7] = {FieldFormat::fixed, 10};    // Transmission Date and Time
-    table[11] = {FieldFormat::fixed, 6};    // System Trace Audit Number (STAN)
-    table[12] = {FieldFormat::fixed, 6};    // Local Transaction Time
-    table[13] = {FieldFormat::fixed, 4};    // Local Transaction Date
-    table[14] = {FieldFormat::fixed, 4};    // Expiration Date
-    table[18] = {FieldFormat::fixed, 4};    // Merchant Category Code (MCC)
-    table[22] = {FieldFormat::fixed, 3};    // POS Entry Mode
-    table[23] = {FieldFormat::fixed, 3};    // Card Sequence Number
-    table[25] = {FieldFormat::fixed, 2};    // POS Condition Code
-    table[26] = {FieldFormat::fixed, 2};    // POS PIN Capture Code
-    table[28] = {FieldFormat::fixed, 9};    // Transaction Fee Amount
-    table[32] = {FieldFormat::llvar, 11};   // Acquiring Institution ID Code
-    table[35] = {FieldFormat::llvar, 37};   // Track 2 Data
-    table[37] = {FieldFormat::fixed, 12};   // Retrieval Reference Number
-    table[38] = {FieldFormat::fixed, 6};    // Authorization Identification Response
-    table[39] = {FieldFormat::fixed, 2};    // Response Code
-    table[40] = {FieldFormat::fixed, 3};    // Service Restriction Code
-    table[41] = {FieldFormat::fixed, 8};    // Card Acceptor Terminal ID
-    table[42] = {FieldFormat::fixed, 15};   // Card Acceptor ID Code
-    table[43] = {FieldFormat::fixed, 40};   // Card Acceptor Name/Location
-    table[49] = {FieldFormat::fixed, 3};    // Transaction Currency Code
-    table[52] = {FieldFormat::fixed, 16};   // PIN Data (ASCII-hex block)
-    table[53] = {FieldFormat::fixed, 16};   // Security Related Control Info
-    table[54] = {FieldFormat::lllvar, 120}; // Additional Amounts
-    table[55] = {FieldFormat::lllvar, 255}; // ICC System Related Data (EMV)
-    table[56] = {FieldFormat::lllvar, 999}; // Message Reason Code
-    table[59] = {FieldFormat::lllvar, 999}; // Transport / Echo Data
-    table[60] = {FieldFormat::lllvar, 999}; // Reserved Private
-    table[62] = {FieldFormat::lllvar, 999}; // Reserved Private
-    table[64] = {FieldFormat::fixed, 16};   // Primary MAC (ASCII-hex)
-    table[123] = {FieldFormat::lllvar, 999}; // POS Data Code
-    table[124] = {FieldFormat::lllvar, 999}; // POS / NFC Data
-    table[128] = {FieldFormat::fixed, 16};  // Secondary MAC (ASCII-hex)
-
+    // NIBSS POS Interface v1.16, union of message layouts in section 3.
+    // DE70 is not in those layouts and is deliberately not configured.
+    table[2] = {FieldFormat::llvar, 19};
+    table[3] = {FieldFormat::fixed, 6};
+    table[4] = {FieldFormat::fixed, 12};
+    table[5] = {FieldFormat::fixed, 12};
+    table[7] = {FieldFormat::fixed, 10};
+    table[9] = {FieldFormat::fixed, 8};
+    table[11] = {FieldFormat::fixed, 6};
+    table[12] = {FieldFormat::fixed, 6};
+    table[13] = {FieldFormat::fixed, 4};
+    table[14] = {FieldFormat::fixed, 4};
+    table[15] = {FieldFormat::fixed, 4};
+    table[16] = {FieldFormat::fixed, 4};
+    table[18] = {FieldFormat::fixed, 4};
+    table[22] = {FieldFormat::fixed, 3};
+    table[23] = {FieldFormat::fixed, 3};
+    table[25] = {FieldFormat::fixed, 2};
+    table[26] = {FieldFormat::fixed, 2};
+    table[28] = {FieldFormat::fixed, 9};
+    table[29] = {FieldFormat::fixed, 9};
+    table[30] = {FieldFormat::fixed, 9};
+    table[31] = {FieldFormat::fixed, 9};
+    table[32] = {FieldFormat::llvar, 11};
+    table[33] = {FieldFormat::llvar, 11};
+    table[35] = {FieldFormat::llvar, 37};
+    table[37] = {FieldFormat::fixed, 12};
+    table[38] = {FieldFormat::fixed, 6};
+    table[39] = {FieldFormat::fixed, 2};
+    table[40] = {FieldFormat::fixed, 3};
+    table[41] = {FieldFormat::fixed, 8};
+    table[42] = {FieldFormat::fixed, 15};
+    table[43] = {FieldFormat::fixed, 40};
+    table[44] = {FieldFormat::llvar, 25};
+    table[45] = {FieldFormat::llvar, 76};
+    table[48] = {FieldFormat::lllvar, 999};
+    table[49] = {FieldFormat::fixed, 3};
+    table[50] = {FieldFormat::fixed, 3};
+    table[52] = {FieldFormat::fixed, 16};
+    table[53] = {FieldFormat::fixed, 96};
+    table[54] = {FieldFormat::lllvar, 120};
+    table[55] = {FieldFormat::lllvar, 510};
+    table[56] = {FieldFormat::lllvar, 4};
+    table[58] = {FieldFormat::lllvar, 11};
+    table[59] = {FieldFormat::lllvar, 255};
+    table[60] = {FieldFormat::lllvar, 999};
+    table[62] = {FieldFormat::lllvar, 999};
+    table[63] = {FieldFormat::llllvar, 9999};
+    table[64] = {FieldFormat::fixed, 64};
+    table[67] = {FieldFormat::fixed, 2};
+    table[90] = {FieldFormat::fixed, 42};
+    table[95] = {FieldFormat::fixed, 42};
+    table[98] = {FieldFormat::fixed, 25};
+    table[100] = {FieldFormat::llvar, 11};
+    table[102] = {FieldFormat::llvar, 28};
+    table[103] = {FieldFormat::llvar, 28};
+    table[123] = {FieldFormat::lllvar, 15};
+    table[124] = {FieldFormat::llllvar, 9999};
+    table[128] = {FieldFormat::fixed, 64};
     return table;
 }
 
@@ -123,71 +116,71 @@ std::string Iso8583Parser::parse_fixed(const std::string& wire,
     if (offset > wire.size() || length > wire.size() - offset) {
         throw ParseError("truncated FIXED field");
     }
-
-    std::string value = wire.substr(offset, length);
+    auto result = wire.substr(offset, length);
     offset += length;
-    return value;
+    return result;
 }
 
 std::string Iso8583Parser::parse_llvar(const std::string& wire,
                                        std::size_t& offset,
                                        std::size_t maximum) {
-    return parse_var_field(wire, offset, 2, maximum);
+    return parse_variable(wire, offset, 2, maximum);
 }
 
 std::string Iso8583Parser::parse_lllvar(const std::string& wire,
                                         std::size_t& offset,
                                         std::size_t maximum) {
-    return parse_var_field(wire, offset, 3, maximum);
+    return parse_variable(wire, offset, 3, maximum);
+}
+
+std::string Iso8583Parser::parse_llllvar(const std::string& wire,
+                                         std::size_t& offset,
+                                         std::size_t maximum) {
+    return parse_variable(wire, offset, 4, maximum);
 }
 
 Iso8583Parser::PresenceMap Iso8583Parser::parse_bitmaps(
     const std::string& wire, std::size_t& offset) {
     PresenceMap present{};
-    bool has_secondary = false;
-
-    decode_bitmap_block(wire, offset, 1, present, has_secondary);
-    if (has_secondary) {
-        bool ignored_tertiary = false;
-        decode_bitmap_block(wire, offset, 65, present, ignored_tertiary);
-    }
-
+    std::size_t cursor = offset;
+    decode_bitmap(wire, cursor, present, 1);
+    if (present[1]) decode_bitmap(wire, cursor, present, 65);
+    present[1] = false; // DE1 is the secondary-bitmap indicator.
+    offset = cursor;
     return present;
 }
 
 ParsedMessage Iso8583Parser::parse(const std::string& payload) const {
     std::size_t offset = 0;
     ParsedMessage message{};
-
     message.mti = parse_fixed(payload, offset, 4);
+    if (!std::all_of(message.mti.begin(), message.mti.end(),
+                     [](char ch) { return ch >= '0' && ch <= '9'; })) {
+        throw ParseError("nondecimal MTI");
+    }
     message.present = parse_bitmaps(payload, offset);
 
-    for (std::size_t de = 2; de <= 128; ++de) {
-        if (!message.present[de]) {
-            continue;
-        }
-
-        const FieldSpec& spec = fields_[de];
+    for (unsigned de = 2; de <= 128; ++de) {
+        if (!message.present[de]) continue;
+        const auto& spec = fields_[de];
         switch (spec.format) {
-            case FieldFormat::fixed:
-                message.fields[de] = parse_fixed(payload, offset, spec.maximum);
-                break;
-            case FieldFormat::llvar:
-                message.fields[de] = parse_llvar(payload, offset, spec.maximum);
-                break;
-            case FieldFormat::lllvar:
-                message.fields[de] = parse_lllvar(payload, offset, spec.maximum);
-                break;
-            case FieldFormat::unused:
-            default:
-                throw ParseError("unsupported or unconfigured ISO 8583 data element");
+        case FieldFormat::fixed:
+            message.fields[de] = parse_fixed(payload, offset, spec.maximum);
+            break;
+        case FieldFormat::llvar:
+            message.fields[de] = parse_llvar(payload, offset, spec.maximum);
+            break;
+        case FieldFormat::lllvar:
+            message.fields[de] = parse_lllvar(payload, offset, spec.maximum);
+            break;
+        case FieldFormat::llllvar:
+            message.fields[de] = parse_llllvar(payload, offset, spec.maximum);
+            break;
+        case FieldFormat::unused:
+            throw ParseError("bitmap references unsupported Data Element");
         }
     }
-
-    if (offset != payload.size()) {
-        throw ParseError("unexpected trailing bytes after ISO 8583 payload");
-    }
-
+    if (offset != payload.size()) throw ParseError("trailing bytes after last DE");
     return message;
 }
 

@@ -517,17 +517,54 @@ ContinuousSubmit/fast:
 .PHONY : ContinuousSubmit/fast
 
 #=============================================================================
-# Target rules for targets named parser_tests
+# Target rules for targets named test_parser
 
 # Build rule for target.
-parser_tests: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 parser_tests
-.PHONY : parser_tests
+test_parser: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_parser
+.PHONY : test_parser
 
 # fast build rule for target.
-parser_tests/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/parser_tests.dir/build.make CMakeFiles/parser_tests.dir/build
-.PHONY : parser_tests/fast
+test_parser/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_parser.dir/build.make CMakeFiles/test_parser.dir/build
+.PHONY : test_parser/fast
+
+#=============================================================================
+# Target rules for targets named database
+
+# Build rule for target.
+database: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 database
+.PHONY : database
+
+# fast build rule for target.
+database/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/database.dir/build.make CMakeFiles/database.dir/build
+.PHONY : database/fast
+
+src/database.o: src/database.cpp.o
+.PHONY : src/database.o
+
+# target to build an object file
+src/database.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/database.dir/build.make CMakeFiles/database.dir/src/database.cpp.o
+.PHONY : src/database.cpp.o
+
+src/database.i: src/database.cpp.i
+.PHONY : src/database.i
+
+# target to preprocess a source file
+src/database.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/database.dir/build.make CMakeFiles/database.dir/src/database.cpp.i
+.PHONY : src/database.cpp.i
+
+src/database.s: src/database.cpp.s
+.PHONY : src/database.s
+
+# target to generate assembly for a file
+src/database.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/database.dir/build.make CMakeFiles/database.dir/src/database.cpp.s
+.PHONY : src/database.cpp.s
 
 src/gateway.o: src/gateway.cpp.o
 .PHONY : src/gateway.o
@@ -649,29 +686,29 @@ src/session.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/gateway.dir/build.make CMakeFiles/gateway.dir/src/session.cpp.s
 .PHONY : src/session.cpp.s
 
-tests/parser_tests.o: tests/parser_tests.cpp.o
-.PHONY : tests/parser_tests.o
+tests/test_parser.o: tests/test_parser.cpp.o
+.PHONY : tests/test_parser.o
 
 # target to build an object file
-tests/parser_tests.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/parser_tests.dir/build.make CMakeFiles/parser_tests.dir/tests/parser_tests.cpp.o
-.PHONY : tests/parser_tests.cpp.o
+tests/test_parser.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_parser.dir/build.make CMakeFiles/test_parser.dir/tests/test_parser.cpp.o
+.PHONY : tests/test_parser.cpp.o
 
-tests/parser_tests.i: tests/parser_tests.cpp.i
-.PHONY : tests/parser_tests.i
+tests/test_parser.i: tests/test_parser.cpp.i
+.PHONY : tests/test_parser.i
 
 # target to preprocess a source file
-tests/parser_tests.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/parser_tests.dir/build.make CMakeFiles/parser_tests.dir/tests/parser_tests.cpp.i
-.PHONY : tests/parser_tests.cpp.i
+tests/test_parser.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_parser.dir/build.make CMakeFiles/test_parser.dir/tests/test_parser.cpp.i
+.PHONY : tests/test_parser.cpp.i
 
-tests/parser_tests.s: tests/parser_tests.cpp.s
-.PHONY : tests/parser_tests.s
+tests/test_parser.s: tests/test_parser.cpp.s
+.PHONY : tests/test_parser.s
 
 # target to generate assembly for a file
-tests/parser_tests.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/parser_tests.dir/build.make CMakeFiles/parser_tests.dir/tests/parser_tests.cpp.s
-.PHONY : tests/parser_tests.cpp.s
+tests/test_parser.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_parser.dir/build.make CMakeFiles/test_parser.dir/tests/test_parser.cpp.s
+.PHONY : tests/test_parser.cpp.s
 
 # Help Target
 help:
@@ -710,9 +747,13 @@ help:
 	@echo "... NightlySubmit"
 	@echo "... NightlyTest"
 	@echo "... NightlyUpdate"
+	@echo "... database"
 	@echo "... gateway"
 	@echo "... iso8583_parser"
-	@echo "... parser_tests"
+	@echo "... test_parser"
+	@echo "... src/database.o"
+	@echo "... src/database.i"
+	@echo "... src/database.s"
 	@echo "... src/gateway.o"
 	@echo "... src/gateway.i"
 	@echo "... src/gateway.s"
@@ -728,9 +769,9 @@ help:
 	@echo "... src/session.o"
 	@echo "... src/session.i"
 	@echo "... src/session.s"
-	@echo "... tests/parser_tests.o"
-	@echo "... tests/parser_tests.i"
-	@echo "... tests/parser_tests.s"
+	@echo "... tests/test_parser.o"
+	@echo "... tests/test_parser.i"
+	@echo "... tests/test_parser.s"
 .PHONY : help
 
 

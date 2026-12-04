@@ -140,8 +140,9 @@ gateway: CMakeFiles/gateway.dir/src/gateway.cpp.o
 gateway: CMakeFiles/gateway.dir/src/session.cpp.o
 gateway: CMakeFiles/gateway.dir/src/logger.cpp.o
 gateway: CMakeFiles/gateway.dir/build.make
-gateway: /usr/lib/x86_64-linux-gnu/libboost_system.so.1.74.0
 gateway: libiso8583_parser.a
+gateway: libdatabase.a
+gateway: /usr/lib/x86_64-linux-gnu/libsqlite3.so
 gateway: CMakeFiles/gateway.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/workspace/Week10/main/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX executable gateway"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/gateway.dir/link.txt --verbose=$(VERBOSE)
