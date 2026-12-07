@@ -90,5 +90,25 @@ Initialize an empty database:
 python3 tools/init_database.py --db /tmp/day04.sqlite --reset
 
 
+DAY 5 QUESTIONS:
+
+1. Why can a gateway reject a request locally while an upstream authorization remains necessary for allowed requests?
+Answer: Because the gateway has a set of rules that take into account some pre-authorization rules, like amount limits in DE4, PAN format, Luhn check or local merchan registration; But upstream authorization add checks that involve issuer and the account state, the cardholder funds/limits, the PIN verification and scheme level risk rules required to grant an approval or issuer decision. 
+
+2. Explain how backpressure differs from a transaction policy check.
+Answer: Backpressure is a transport and flow control mechanism that regulates how fast data is read and written across sockets/workers when the downstream or I/O cannot keep up, prevents dropped connections under load or uncontrolled memory growth.
+Transaction policy checks are business and protocol rules evaluated on parsed financial messages to decide wether a transaction is eligible to forward or should be rejected with an specific DE39 code.
+
+3. Why should policy evaluation return an explicit result and reason instead of mixing database writes into every rule?
+Answer: Because if er write the ACCEPT or DECLINED reason in every check, records might mix up in the future if a policy is changed or a rule is reordered, and records are more prone to be duplicated; In we return an explicit result and reason using our validation we make sure only one write into the database is made.
+
+
+4. What is the risk of treating an SQL lookup failure as “merchant not registered”?
+Answer: Because we cannot mix technical failures as business rules failures, operators will be mislead into thinking database fault from businees rules failures.
+
+5. Why is a monotonic clock preferable to wall-clock time when measuring gateway latency?
+Answer: Because a monotonic clock only moves forward and is immune to clock adjustments or manual time changes.
+
+
 Branch:
-Week10Day4Assignment
+Week10Day5Assignment
