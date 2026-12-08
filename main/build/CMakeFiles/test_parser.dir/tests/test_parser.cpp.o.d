@@ -1,6 +1,7 @@
 CMakeFiles/test_parser.dir/tests/test_parser.cpp.o: \
- /workspace/Week10/main/tests/test_parser.cpp /usr/include/stdc-predef.h \
- /workspace/Week10/main/include/iso8583_parser.hpp \
+ /workspace/Week10/main/gateway/tests/test_parser.cpp \
+ /usr/include/stdc-predef.h \
+ /workspace/Week10/main/gateway/include/iso8583_parser.hpp \
  /usr/include/c++/12/array /usr/include/c++/12/compare \
  /usr/include/c++/12/initializer_list \
  /usr/include/x86_64-linux-gnu/c++/12/bits/c++config.h \

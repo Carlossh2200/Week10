@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/workspace/Week10/main/src/database.cpp" "CMakeFiles/database.dir/src/database.cpp.o" "gcc" "CMakeFiles/database.dir/src/database.cpp.o.d"
+  "/workspace/Week10/main/gateway/src/database.cpp" "CMakeFiles/database.dir/src/database.cpp.o" "gcc" "CMakeFiles/database.dir/src/database.cpp.o.d"
   )
 
 # Targets to which this target links.

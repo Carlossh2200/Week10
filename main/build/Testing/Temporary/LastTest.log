@@ -1,10 +1,10 @@
-Start testing: Dec 03 22:39 UTC
+Start testing: Dec 08 01:02 UTC
 ----------------------------------------------------------
 1/1 Testing: parser_complete
 1/1 Test: parser_complete
 Command: "/workspace/Week10/main/build/test_parser"
 Directory: /workspace/Week10/main/build
-"parser_complete" start time: Dec 03 22:39 UTC
+"parser_complete" start time: Dec 08 01:02 UTC
 Output:
 ----------------------------------------------------------
 PASS: 57 DEs independently, combined 57-DE message, malformed inputs; 7604 assertions
@@ -12,8 +12,8 @@ PASS: 57 DEs independently, combined 57-DE message, malformed inputs; 7604 asser
 Test time =   0.04 sec
 ----------------------------------------------------------
 Test Passed.
-"parser_complete" end time: Dec 03 22:39 UTC
+"parser_complete" end time: Dec 08 01:02 UTC
 "parser_complete" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 03 22:39 UTC
+End testing: Dec 08 01:02 UTC

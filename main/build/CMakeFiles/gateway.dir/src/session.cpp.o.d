@@ -1,6 +1,8 @@
 CMakeFiles/gateway.dir/src/session.cpp.o: \
- /workspace/Week10/main/src/session.cpp /usr/include/stdc-predef.h \
- /workspace/Week10/main/include/session.hpp /usr/include/boost/asio.hpp \
+ /workspace/Week10/main/gateway/src/session.cpp \
+ /usr/include/stdc-predef.h \
+ /workspace/Week10/main/gateway/include/session.hpp \
+ /usr/include/boost/asio.hpp \
  /usr/include/boost/asio/associated_allocator.hpp \
  /usr/include/boost/asio/detail/config.hpp /usr/include/boost/config.hpp \
  /usr/include/boost/config/user.hpp \
@@ -1112,14 +1114,6 @@ CMakeFiles/gateway.dir/src/session.cpp.o: \
  /usr/include/boost/asio/windows/stream_handle.hpp \
  /usr/include/boost/asio/write_at.hpp \
  /usr/include/boost/asio/impl/write_at.hpp \
- /workspace/Week10/main/include/database.hpp /usr/include/sqlite3.h \
- /workspace/Week10/main/include/logger.hpp \
- /workspace/Week10/main/include/iso8583_parser.hpp \
- /usr/include/c++/12/iomanip /usr/include/c++/12/locale \
- /usr/include/c++/12/bits/locale_facets_nonio.h \
- /usr/include/x86_64-linux-gnu/c++/12/bits/time_members.h \
- /usr/include/x86_64-linux-gnu/c++/12/bits/messages_members.h \
- /usr/include/libintl.h /usr/include/c++/12/bits/codecvt.h \
- /usr/include/c++/12/bits/locale_facets_nonio.tcc \
- /usr/include/c++/12/bits/locale_conv.h \
- /usr/include/c++/12/bits/quoted_string.h /usr/include/c++/12/optional
+ /workspace/Week10/main/gateway/include/database.hpp \
+ /usr/include/sqlite3.h /workspace/Week10/main/gateway/include/logger.hpp \
+ /workspace/Week10/main/gateway/include/iso8583_parser.hpp

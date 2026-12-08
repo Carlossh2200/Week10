@@ -8,10 +8,10 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/workspace/Week10/main/src/gateway.cpp" "CMakeFiles/gateway.dir/src/gateway.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/gateway.cpp.o.d"
-  "/workspace/Week10/main/src/logger.cpp" "CMakeFiles/gateway.dir/src/logger.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/logger.cpp.o.d"
-  "/workspace/Week10/main/src/main.cpp" "CMakeFiles/gateway.dir/src/main.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/main.cpp.o.d"
-  "/workspace/Week10/main/src/session.cpp" "CMakeFiles/gateway.dir/src/session.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/session.cpp.o.d"
+  "/workspace/Week10/main/gateway/src/gateway.cpp" "CMakeFiles/gateway.dir/src/gateway.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/gateway.cpp.o.d"
+  "/workspace/Week10/main/gateway/src/logger.cpp" "CMakeFiles/gateway.dir/src/logger.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/logger.cpp.o.d"
+  "/workspace/Week10/main/gateway/src/main.cpp" "CMakeFiles/gateway.dir/src/main.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/main.cpp.o.d"
+  "/workspace/Week10/main/gateway/src/session.cpp" "CMakeFiles/gateway.dir/src/session.cpp.o" "gcc" "CMakeFiles/gateway.dir/src/session.cpp.o.d"
   )
 
 # Targets to which this target links.

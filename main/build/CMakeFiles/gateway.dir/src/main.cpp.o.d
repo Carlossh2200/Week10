@@ -1,6 +1,7 @@
 CMakeFiles/gateway.dir/src/main.cpp.o: \
- /workspace/Week10/main/src/main.cpp /usr/include/stdc-predef.h \
- /workspace/Week10/main/include/gateway.hpp /usr/include/boost/asio.hpp \
+ /workspace/Week10/main/gateway/src/main.cpp /usr/include/stdc-predef.h \
+ /workspace/Week10/main/gateway/include/gateway.hpp \
+ /usr/include/boost/asio.hpp \
  /usr/include/boost/asio/associated_allocator.hpp \
  /usr/include/boost/asio/detail/config.hpp /usr/include/boost/config.hpp \
  /usr/include/boost/config/user.hpp \

@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/workspace/Week10/main/src/iso8583_parser.cpp" "CMakeFiles/iso8583_parser.dir/src/iso8583_parser.cpp.o" "gcc" "CMakeFiles/iso8583_parser.dir/src/iso8583_parser.cpp.o.d"
+  "/workspace/Week10/main/gateway/src/iso8583_parser.cpp" "CMakeFiles/iso8583_parser.dir/src/iso8583_parser.cpp.o" "gcc" "CMakeFiles/iso8583_parser.dir/src/iso8583_parser.cpp.o.d"
   )
 
 # Targets to which this target links.

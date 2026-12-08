@@ -53,7 +53,7 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /workspace/Week10/main
+CMAKE_SOURCE_DIR = /workspace/Week10/main/gateway
 
 # The top-level build directory on which CMake was run.
 CMAKE_BINARY_DIR = /workspace/Week10/main/build
@@ -70,60 +70,60 @@ include CMakeFiles/gateway.dir/progress.make
 include CMakeFiles/gateway.dir/flags.make
 
 CMakeFiles/gateway.dir/src/main.cpp.o: CMakeFiles/gateway.dir/flags.make
-CMakeFiles/gateway.dir/src/main.cpp.o: /workspace/Week10/main/src/main.cpp
+CMakeFiles/gateway.dir/src/main.cpp.o: /workspace/Week10/main/gateway/src/main.cpp
 CMakeFiles/gateway.dir/src/main.cpp.o: CMakeFiles/gateway.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/workspace/Week10/main/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/gateway.dir/src/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gateway.dir/src/main.cpp.o -MF CMakeFiles/gateway.dir/src/main.cpp.o.d -o CMakeFiles/gateway.dir/src/main.cpp.o -c /workspace/Week10/main/src/main.cpp
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gateway.dir/src/main.cpp.o -MF CMakeFiles/gateway.dir/src/main.cpp.o.d -o CMakeFiles/gateway.dir/src/main.cpp.o -c /workspace/Week10/main/gateway/src/main.cpp
 
 CMakeFiles/gateway.dir/src/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/gateway.dir/src/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/Week10/main/src/main.cpp > CMakeFiles/gateway.dir/src/main.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/Week10/main/gateway/src/main.cpp > CMakeFiles/gateway.dir/src/main.cpp.i
 
 CMakeFiles/gateway.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/gateway.dir/src/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/Week10/main/src/main.cpp -o CMakeFiles/gateway.dir/src/main.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/Week10/main/gateway/src/main.cpp -o CMakeFiles/gateway.dir/src/main.cpp.s
 
 CMakeFiles/gateway.dir/src/gateway.cpp.o: CMakeFiles/gateway.dir/flags.make
-CMakeFiles/gateway.dir/src/gateway.cpp.o: /workspace/Week10/main/src/gateway.cpp
+CMakeFiles/gateway.dir/src/gateway.cpp.o: /workspace/Week10/main/gateway/src/gateway.cpp
 CMakeFiles/gateway.dir/src/gateway.cpp.o: CMakeFiles/gateway.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/workspace/Week10/main/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/gateway.dir/src/gateway.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gateway.dir/src/gateway.cpp.o -MF CMakeFiles/gateway.dir/src/gateway.cpp.o.d -o CMakeFiles/gateway.dir/src/gateway.cpp.o -c /workspace/Week10/main/src/gateway.cpp
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gateway.dir/src/gateway.cpp.o -MF CMakeFiles/gateway.dir/src/gateway.cpp.o.d -o CMakeFiles/gateway.dir/src/gateway.cpp.o -c /workspace/Week10/main/gateway/src/gateway.cpp
 
 CMakeFiles/gateway.dir/src/gateway.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/gateway.dir/src/gateway.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/Week10/main/src/gateway.cpp > CMakeFiles/gateway.dir/src/gateway.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/Week10/main/gateway/src/gateway.cpp > CMakeFiles/gateway.dir/src/gateway.cpp.i
 
 CMakeFiles/gateway.dir/src/gateway.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/gateway.dir/src/gateway.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/Week10/main/src/gateway.cpp -o CMakeFiles/gateway.dir/src/gateway.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/Week10/main/gateway/src/gateway.cpp -o CMakeFiles/gateway.dir/src/gateway.cpp.s
 
 CMakeFiles/gateway.dir/src/session.cpp.o: CMakeFiles/gateway.dir/flags.make
-CMakeFiles/gateway.dir/src/session.cpp.o: /workspace/Week10/main/src/session.cpp
+CMakeFiles/gateway.dir/src/session.cpp.o: /workspace/Week10/main/gateway/src/session.cpp
 CMakeFiles/gateway.dir/src/session.cpp.o: CMakeFiles/gateway.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/workspace/Week10/main/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/gateway.dir/src/session.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gateway.dir/src/session.cpp.o -MF CMakeFiles/gateway.dir/src/session.cpp.o.d -o CMakeFiles/gateway.dir/src/session.cpp.o -c /workspace/Week10/main/src/session.cpp
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gateway.dir/src/session.cpp.o -MF CMakeFiles/gateway.dir/src/session.cpp.o.d -o CMakeFiles/gateway.dir/src/session.cpp.o -c /workspace/Week10/main/gateway/src/session.cpp
 
 CMakeFiles/gateway.dir/src/session.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/gateway.dir/src/session.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/Week10/main/src/session.cpp > CMakeFiles/gateway.dir/src/session.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/Week10/main/gateway/src/session.cpp > CMakeFiles/gateway.dir/src/session.cpp.i
 
 CMakeFiles/gateway.dir/src/session.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/gateway.dir/src/session.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/Week10/main/src/session.cpp -o CMakeFiles/gateway.dir/src/session.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/Week10/main/gateway/src/session.cpp -o CMakeFiles/gateway.dir/src/session.cpp.s
 
 CMakeFiles/gateway.dir/src/logger.cpp.o: CMakeFiles/gateway.dir/flags.make
-CMakeFiles/gateway.dir/src/logger.cpp.o: /workspace/Week10/main/src/logger.cpp
+CMakeFiles/gateway.dir/src/logger.cpp.o: /workspace/Week10/main/gateway/src/logger.cpp
 CMakeFiles/gateway.dir/src/logger.cpp.o: CMakeFiles/gateway.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/workspace/Week10/main/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/gateway.dir/src/logger.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gateway.dir/src/logger.cpp.o -MF CMakeFiles/gateway.dir/src/logger.cpp.o.d -o CMakeFiles/gateway.dir/src/logger.cpp.o -c /workspace/Week10/main/src/logger.cpp
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/gateway.dir/src/logger.cpp.o -MF CMakeFiles/gateway.dir/src/logger.cpp.o.d -o CMakeFiles/gateway.dir/src/logger.cpp.o -c /workspace/Week10/main/gateway/src/logger.cpp
 
 CMakeFiles/gateway.dir/src/logger.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/gateway.dir/src/logger.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/Week10/main/src/logger.cpp > CMakeFiles/gateway.dir/src/logger.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/Week10/main/gateway/src/logger.cpp > CMakeFiles/gateway.dir/src/logger.cpp.i
 
 CMakeFiles/gateway.dir/src/logger.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/gateway.dir/src/logger.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/Week10/main/src/logger.cpp -o CMakeFiles/gateway.dir/src/logger.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/Week10/main/gateway/src/logger.cpp -o CMakeFiles/gateway.dir/src/logger.cpp.s
 
 # Object files for target gateway
 gateway_OBJECTS = \
@@ -156,6 +156,6 @@ CMakeFiles/gateway.dir/clean:
 .PHONY : CMakeFiles/gateway.dir/clean
 
 CMakeFiles/gateway.dir/depend:
-	cd /workspace/Week10/main/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /workspace/Week10/main /workspace/Week10/main /workspace/Week10/main/build /workspace/Week10/main/build /workspace/Week10/main/build/CMakeFiles/gateway.dir/DependInfo.cmake --color=$(COLOR)
+	cd /workspace/Week10/main/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /workspace/Week10/main/gateway /workspace/Week10/main/gateway /workspace/Week10/main/build /workspace/Week10/main/build /workspace/Week10/main/build/CMakeFiles/gateway.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : CMakeFiles/gateway.dir/depend
 

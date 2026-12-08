@@ -1,6 +1,8 @@
 CMakeFiles/gateway.dir/src/gateway.cpp.o: \
- /workspace/Week10/main/src/gateway.cpp /usr/include/stdc-predef.h \
- /workspace/Week10/main/include/gateway.hpp /usr/include/boost/asio.hpp \
+ /workspace/Week10/main/gateway/src/gateway.cpp \
+ /usr/include/stdc-predef.h \
+ /workspace/Week10/main/gateway/include/gateway.hpp \
+ /usr/include/boost/asio.hpp \
  /usr/include/boost/asio/associated_allocator.hpp \
  /usr/include/boost/asio/detail/config.hpp /usr/include/boost/config.hpp \
  /usr/include/boost/config/user.hpp \
@@ -1112,6 +1114,8 @@ CMakeFiles/gateway.dir/src/gateway.cpp.o: \
  /usr/include/boost/asio/windows/stream_handle.hpp \
  /usr/include/boost/asio/write_at.hpp \
  /usr/include/boost/asio/impl/write_at.hpp \
- /workspace/Week10/main/include/logger.hpp \
- /workspace/Week10/main/include/session.hpp /usr/include/c++/12/thread \
+ /workspace/Week10/main/gateway/include/logger.hpp \
+ /workspace/Week10/main/gateway/include/session.hpp \
+ /workspace/Week10/main/gateway/include/database.hpp \
+ /usr/include/sqlite3.h /usr/include/c++/12/thread \
  /usr/include/c++/12/bits/this_thread_sleep.h

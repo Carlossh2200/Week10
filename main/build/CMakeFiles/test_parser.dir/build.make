@@ -53,7 +53,7 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /workspace/Week10/main
+CMAKE_SOURCE_DIR = /workspace/Week10/main/gateway
 
 # The top-level build directory on which CMake was run.
 CMAKE_BINARY_DIR = /workspace/Week10/main/build
@@ -70,18 +70,18 @@ include CMakeFiles/test_parser.dir/progress.make
 include CMakeFiles/test_parser.dir/flags.make
 
 CMakeFiles/test_parser.dir/tests/test_parser.cpp.o: CMakeFiles/test_parser.dir/flags.make
-CMakeFiles/test_parser.dir/tests/test_parser.cpp.o: /workspace/Week10/main/tests/test_parser.cpp
+CMakeFiles/test_parser.dir/tests/test_parser.cpp.o: /workspace/Week10/main/gateway/tests/test_parser.cpp
 CMakeFiles/test_parser.dir/tests/test_parser.cpp.o: CMakeFiles/test_parser.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/workspace/Week10/main/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test_parser.dir/tests/test_parser.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_parser.dir/tests/test_parser.cpp.o -MF CMakeFiles/test_parser.dir/tests/test_parser.cpp.o.d -o CMakeFiles/test_parser.dir/tests/test_parser.cpp.o -c /workspace/Week10/main/tests/test_parser.cpp
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_parser.dir/tests/test_parser.cpp.o -MF CMakeFiles/test_parser.dir/tests/test_parser.cpp.o.d -o CMakeFiles/test_parser.dir/tests/test_parser.cpp.o -c /workspace/Week10/main/gateway/tests/test_parser.cpp
 
 CMakeFiles/test_parser.dir/tests/test_parser.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/test_parser.dir/tests/test_parser.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/Week10/main/tests/test_parser.cpp > CMakeFiles/test_parser.dir/tests/test_parser.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /workspace/Week10/main/gateway/tests/test_parser.cpp > CMakeFiles/test_parser.dir/tests/test_parser.cpp.i
 
 CMakeFiles/test_parser.dir/tests/test_parser.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/test_parser.dir/tests/test_parser.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/Week10/main/tests/test_parser.cpp -o CMakeFiles/test_parser.dir/tests/test_parser.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /workspace/Week10/main/gateway/tests/test_parser.cpp -o CMakeFiles/test_parser.dir/tests/test_parser.cpp.s
 
 # Object files for target test_parser
 test_parser_OBJECTS = \
@@ -106,6 +106,6 @@ CMakeFiles/test_parser.dir/clean:
 .PHONY : CMakeFiles/test_parser.dir/clean
 
 CMakeFiles/test_parser.dir/depend:
-	cd /workspace/Week10/main/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /workspace/Week10/main /workspace/Week10/main /workspace/Week10/main/build /workspace/Week10/main/build /workspace/Week10/main/build/CMakeFiles/test_parser.dir/DependInfo.cmake --color=$(COLOR)
+	cd /workspace/Week10/main/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /workspace/Week10/main/gateway /workspace/Week10/main/gateway /workspace/Week10/main/build /workspace/Week10/main/build /workspace/Week10/main/build/CMakeFiles/test_parser.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : CMakeFiles/test_parser.dir/depend
 

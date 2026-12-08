@@ -1,6 +1,7 @@
 CMakeFiles/gateway.dir/src/logger.cpp.o: \
- /workspace/Week10/main/src/logger.cpp /usr/include/stdc-predef.h \
- /workspace/Week10/main/include/logger.hpp /usr/include/c++/12/string \
+ /workspace/Week10/main/gateway/src/logger.cpp /usr/include/stdc-predef.h \
+ /workspace/Week10/main/gateway/include/logger.hpp \
+ /usr/include/c++/12/string \
  /usr/include/x86_64-linux-gnu/c++/12/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/12/bits/os_defines.h \
  /usr/include/features.h /usr/include/features-time64.h \

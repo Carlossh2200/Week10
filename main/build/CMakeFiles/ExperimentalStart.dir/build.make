@@ -53,7 +53,7 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /workspace/Week10/main
+CMAKE_SOURCE_DIR = /workspace/Week10/main/gateway
 
 # The top-level build directory on which CMake was run.
 CMAKE_BINARY_DIR = /workspace/Week10/main/build
@@ -82,6 +82,6 @@ CMakeFiles/ExperimentalStart.dir/clean:
 .PHONY : CMakeFiles/ExperimentalStart.dir/clean
 
 CMakeFiles/ExperimentalStart.dir/depend:
-	cd /workspace/Week10/main/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /workspace/Week10/main /workspace/Week10/main /workspace/Week10/main/build /workspace/Week10/main/build /workspace/Week10/main/build/CMakeFiles/ExperimentalStart.dir/DependInfo.cmake --color=$(COLOR)
+	cd /workspace/Week10/main/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /workspace/Week10/main/gateway /workspace/Week10/main/gateway /workspace/Week10/main/build /workspace/Week10/main/build /workspace/Week10/main/build/CMakeFiles/ExperimentalStart.dir/DependInfo.cmake --color=$(COLOR)
 .PHONY : CMakeFiles/ExperimentalStart.dir/depend
 

@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -DBOOST_ERROR_CODE_HEADER_ONLY
 
-CXX_INCLUDES = -I/workspace/Week10/main/include
+CXX_INCLUDES = -I/workspace/Week10/main/gateway/include
 
-CXX_FLAGS = -Wall -Wextra -Wpedantic -Wconversion -std=gnu++17
+CXX_FLAGS = -g -Wall -Wextra -Wpedantic -Wconversion -std=gnu++17
 
