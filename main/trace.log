@@ -1,0 +1,2 @@
+117349 21:56:49.843594 execve("./gateway", ["./gateway", "ARGS"], 0x7ffc3b785eb0 /* 34 vars */) = -1 EACCES (Permission denied) <0.000520>
+117349 21:56:49.863872 +++ exited with 1 +++
